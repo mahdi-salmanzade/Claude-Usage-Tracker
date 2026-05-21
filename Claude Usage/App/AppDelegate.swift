@@ -62,6 +62,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
             object: nil
         )
 
+        // Start the local companion server if the user has enabled pairing
+        LocalServerService.shared.startIfEnabled()
+
         if !shouldShowSetupWizard() {
             // Initialize menu bar with active profile
             menuBarManager?.setup()
@@ -239,6 +242,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
         NotchHookServer.shared.stop()
         NotchHUDController.shared.stop()
         menuBarManager?.cleanup()
+        LocalServerService.shared.stop()
     }
 
     // MARK: - Claude Code Notch HUD
